@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Wishes - Special Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- Theme & Variables --- */
+        :root {
+            --primary: #d6336c;
+            --primary-glow: #ff75a0;
+            --secondary: #6f42c1;
+            --bg-dark: #1a0b14;
+            --text-light: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        /* --- Global Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom right, #2b0a16, #4a121c, #1a0b14);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Shining Bubbles Container --- */
+        #bubble-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-glow), inset 0 0 10px rgba(255,255,255,0.5);
+            opacity: 0;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: -50px;
+                transform: translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 110vh;
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+        }
+
+        /* --- Typography --- */
+        h1, h2, h3 {
+            font-family: 'Great Vibes', cursive;
+            color: #ffadd2;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+        }
+
+        /* --- Header Section --- */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: heartbeat 3s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.05); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        /* Special Message Box */
+        .special-box {
+            background: rgba(214, 51, 108, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(214, 51, 108, 0.4);
+            margin-top: 2rem;
+            transform: translateY(0);
+            animation: floatBox 4s ease-in-out infinite;
+        }
+
+        .special-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(26, 11, 20, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            box-shadow: 0 0 15px var(--primary-glow);
+            border-color: transparent;
+        }
+
+        /* --- Main Content --- */
+        main {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .category-title {
+            text-align: center;
+            font-size: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- Cards (Glassmorphism) --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .wish-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(214, 51, 108, 0.4);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 5px var(--primary-glow));
+        }
+
+        .wish-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #eee;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary-glow);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(0,0,0,0.3);
+            border-top: 1px solid var(--glass-border);
+            z-index: 2;
+            position: relative;
+        }
+
+        .footer-heart {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 4rem; }
+            .category-title { font-size: 3rem; }
+            nav { justify-content: flex-start; overflow-x: auto; white-space: nowrap; }
+            .special-box { width: 90%; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation Container -->
+    <div id="bubble-container"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="hero-title">Happy Valentine's Day</h1>
+        <p class="hero-subtitle">
+            "Love is composed of a single soul inhabiting two bodies." <br> 
+            — Aristotle
+        </p>
+
+        <div class="special-box">
+            <div class="special-text">✨ BEST WISHES FROM SIRMA 🤝 ✨</div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#love" class="nav-link">For Love ❤️</a>
+        <a href="#family" class="nav-link">For Family 🏡</a>
+        <a href="#friends" class="nav-link">For Friends 🥂</a>
+        <a href="#others" class="nav-link">Others & Self 🌟</a>
+    </nav>
+
+    <main>
+        
+        <!-- Category: LOVE -->
+        <section id="love">
+            <h2 class="category-title">For The One I Love</h2>
+            <div class="card-grid">
+                <!-- Wish 1 -->
+                <div class="wish-card">
+                    <span class="card-icon">❤️</span>
+                    <p class="wish-text">"In a sea of people, my eyes will always search for you. You are my anchor and my sail."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <!-- Wish 2 -->
+                <div class="wish-card">
+                    <span class="card-icon">🌹</span>
+                    <p class="wish-text">"If I had a flower for every time I thought of you... I could walk through my garden forever."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <!-- Wish 3 -->
+                <div class="wish-card">
+                    <span class="card-icon">💍</span>
+                    <p class="wish-text">"You are the poem I never knew how to write and the life I never knew I needed."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <!-- Wish 4 -->
+                <div class="wish-card">
+                    <span class="card-icon">💑</span>
+                    <p class="wish-text">"Every love story is beautiful, but ours is my favorite. Happy Valentine's Day, my forever."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <!-- Wish 5 -->
+                <div class="wish-card">
+                    <span class="card-icon">🌙</span>
+                    <p class="wish-text">"I look at you and see the rest of my life in front of my eyes."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <!-- Wish 6 -->
+                <div class="wish-card">
+                    <span class="card-icon">🔥</span>
+                    <p class="wish-text">"You have bewitched me, body and soul, and I love, I love, I love you."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: FAMILY -->
+        <section id="family">
+            <h2 class="category-title">For My Family</h2>
+            <div class="card-grid">
+                <div class="wish-card">
+                    <span class="card-icon">👨‍👩‍👧‍👦</span>
+                    <p class="wish-text">"Family is not an important thing, it's everything. Thank you for being my foundation."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🏠</span>
+                    <p class="wish-text">"The love of a family is life's greatest blessing. Wishing you all a day filled with warmth."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🤱</span>
+                    <p class="wish-text">"To Mom and Dad: Your love is the compass that guides me. Happy Valentine's Day."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🧸</span>
+                    <p class="wish-text">"Happy Valentine's Day to my siblings! Thanks for the memories and the unconditional support."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">💖</span>
+                    <p class="wish-text">"Distance means so little when someone means so much. Missing you all today."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: FRIENDS -->
+        <section id="friends">
+            <h2 class="category-title">For Dear Friends</h2>
+            <div class="card-grid">
+                <div class="wish-card">
+                    <span class="card-icon">🥂</span>
+                    <p class="wish-text">"A real friend is one who walks in when the rest of the world walks out. Love you, Bestie!"</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">👯‍♀️</span>
+                    <p class="wish-text">"Friends are the siblings we choose. Cheers to us and our unbreakable bond!"</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🍕</span>
+                    <p class="wish-text">"Happy Valentine's Day to my partner in crime! Life is better with you in it."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🎉</span>
+                    <p class="wish-text">"You don't need a partner to feel love; you have me. Happy Galentine's/Palentine's Day!"</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🤝</span>
+                    <p class="wish-text">"Thank you for listening to my drama and helping me find the light. You are a gem."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: OTHERS & SELF -->
+        <section id="others">
+            <h2 class="category-title">Self & Others</h2>
+            <div class="card-grid">
+                <div class="wish-card">
+                    <span class="card-icon">👑</span>
+                    <p class="wish-text">"To myself: You are magic. Don't forget to love yourself as deeply as you love others."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🐶</span>
+                    <p class="wish-text">"To my fur babies: Thank you for the tail wags and cuddles. You are my heart walkers."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">✨</span>
+                    <p class="wish-text">"Sending love to everyone reading this. May your day be as sweet as chocolate."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+                <div class="wish-card">
+                    <span class="card-icon">🌍</span>
+                    <p class="wish-text">"Let's make the world a little kinder today. Happy Valentine's Day to humanity."</p>
+                    <button class="copy-btn" onclick="copyText(this)">Copy Wish</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">Made with love and code</p>
+        <div class="footer-heart">❤️</div>
+        <p style="margin-top: 1rem; opacity: 0.7;">&copy; 2026 👑FARHAN☪️ Wishes</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Copy to Clipboard Function
+        function copyText(button) {
+            const card = button.parentElement;
+            const text = card.querySelector('.wish-text').innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "Copied! ❤️";
+                button.style.background = "#d6336c";
+                button.style.color = "#fff";
+                button.style.borderColor = "#d6336c";
+                
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = "transparent";
+                    button.style.color = "#ffadd2";
+                    button.style.borderColor = "#d6336c";
+                }, 2000);
+            });
+        }
+
+        // 2. Shining Bubbles Animation System
+        function createBubble() {
+            const bubbleContainer = document.getElementById('bubble-container');
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+
+            // Random size between 10px and 60px
+            const size = Math.random() * 50 + 10;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+
+            // Random horizontal position (0% to 100%)
+            bubble.style.left = `${Math.random() * 100}%`;
+
+            // Random animation duration (between 5s and 10s)
+            const duration = Math.random() * 5 + 5;
+            bubble.style.animationDuration = `${duration}s`;
+
+            // Random delay
+            bubble.style.animationDelay =
